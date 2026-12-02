@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ankerrecht Business-Rechtsschutz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: selbstbewusst, klar, vertrauenswürdig – ein Abschluss, der sich sicher anfühlt
+   IDEA: die Polizze als Schutzschild – Anker-Wappen, schwebende Vertragsblätter, eine Waage
+   PICTURE: großes Schild-Szenario im Kobalt-Band; darunter das Formular mit Preis-Karte wie ein Polizzenblatt
+   COLOUR and TYPE: Kobalt dominant, Weiß/Eisblau, Signal-Gelbgrün als Akzent für Erfolg; Space Grotesk + Inter
+   LAYOUT: Vollflächiges Hero mit Szene, schwebende Fortschrittsleiste, Formular links, dunkle Prämienkarte rechts */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fd,#080b16);--card:light-dark(#fff,#10162b);--ink:light-dark(#0b0f1a,#e8ecf8);--mut:light-dark(#4a5270,#9aa3c0);--zone:light-dark(#eef2ff,#161e3a);--line:light-dark(#d5dcf2,#26304f);--co:#1240e0;--deep:#0a1f7a;--coi:light-dark(#1240e0,#8aa6ff);--ac:#c6f432;--ok:light-dark(#0b7a43,#4fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+.hero{position:relative;background:radial-gradient(120% 140% at 85% 20%,#2a5cff 0,var(--co) 40%,var(--deep) 100%);color:#fff;padding:22px max(5vw,16px) 90px;overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;max-width:1240px;margin:0 auto 10px}
+.demo{margin-left:auto;font:500 13px Inter;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:99px}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.03;margin:10px 0 14px;text-wrap:balance}
+.hero p{margin:0 0 20px;max-width:52ch;font-size:17px;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 12px;font-size:14px}
+.facts b{display:block;font:600 18px "Space Grotesk",Inter,sans-serif}
+.scene{width:100%;height:auto;max-height:340px}
+@media(prefers-reduced-motion:no-preference){.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}@keyframes fl{50%{transform:translateY(-8px)}}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px}
+.prog{position:relative;z-index:2;max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px)}
+.prog-in{background:var(--card);border-radius:16px;box-shadow:0 12px 40px rgba(10,31,122,.18);padding:16px 18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{border:0;background:none;color:var(--mut);font:500 15px Inter;padding:6px;border-radius:8px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;text-align:left}
+.steps button[aria-current=step]{color:var(--ink);font-weight:600}
+.steps button:disabled{cursor:default}
+.steps b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--zone);color:var(--mut);font-size:14px;border:2px solid var(--line)}
+.steps button[aria-current=step] b{background:var(--co);border-color:var(--co);color:#fff}
+.steps button.done b{background:var(--ac);border-color:var(--ac);color:#0b0f1a}
+.bar{height:6px;background:var(--zone);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--co),#5b82ff);border-radius:9px;transition:width .4s}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,4vw,40px);max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,40px) max(5vw,16px) 60px}
+.panel{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,32px);border:1px solid var(--line)}
+section h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+section .lead{color:var(--mut);margin:0 0 24px}
+.f{margin-bottom:22px}
+label.l,.l{display:block;font-weight:600;margin-bottom:8px}
+.hint{color:var(--mut);font-size:14px;margin-top:4px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:16px Inter;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px}
+input:focus-visible,select:focus-visible,button:focus-visible,.opt:has(input:focus-visible),.seg label:has(input:focus-visible){outline:3px solid var(--coi);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* Tätigkeit-Dropdown */
+.dd{position:relative}
+.dd-btn{width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:60px;cursor:pointer;color:var(--ink);font:16px Inter;text-align:left}
+.dd-btn[aria-expanded=true]{border-color:var(--coi);box-shadow:0 0 0 3px color-mix(in srgb,var(--coi) 20%,transparent)}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--zone);color:var(--coi)}
+.ic svg{width:22px;height:22px}
+.dd-btn .t{flex:1}.dd-btn small{display:block;color:var(--mut);font-size:13px}
+.chev{transition:transform .2s}.dd-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.dd-pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(10,20,60,.25);overflow:hidden}
+.dd-search{padding:10px;border-bottom:1px solid var(--line)}
+.dd-list{max-height:320px;overflow-y:auto;padding:6px;margin:0;list-style:none}
+.dd-g{font-size:13px;font-weight:600;color:var(--mut);padding:10px 10px 4px;display:flex;align-items:center;gap:8px}
+.dd-o{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
+.dd-o[aria-selected=true]{background:var(--co);color:#fff}
+.dd-o.act:not([aria-selected=true]){background:var(--zone)}
+.dd-o .r{font-size:12px;opacity:.75;white-space:nowrap}
+.dd-empty{padding:16px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{flex:1 1 90px;border:1.5px solid var(--line);border-radius:10px;padding:11px 10px;text-align:center;cursor:pointer;min-height:48px;font-weight:500;white-space:nowrap;background:var(--card);transition:background .15s}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--co);background:var(--co);color:#fff}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{position:relative;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;display:block;overflow:hidden;background:var(--card);transition:transform .15s,box-shadow .15s}
+.opt:hover{transform:translateY(-2px)}
+.opt input{position:absolute;opacity:0}
+.opt .hd{padding:22px 16px 16px;background:var(--zone);display:flex;align-items:center;gap:12px}
+.opt .hd svg{width:44px;height:44px;flex:none}
+.opt:has(input:checked){border-color:var(--co);box-shadow:0 10px 30px rgba(18,64,224,.25)}
+.opt:has(input:checked) .hd{background:var(--co);color:#fff}
+.opt h3{margin:0;font-size:21px;line-height:1.1}
+.opt .pp{font-size:13px;opacity:.8}
+.opt ul{margin:0;padding:12px 16px 16px;list-style:none;font-size:14px}
+.opt li{padding:3px 0 3px 22px;position:relative}
+.opt li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:5px;border:solid var(--ok);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.opt li.no{color:var(--mut);opacity:.6}.opt li.no::before{border:0;height:2px;width:9px;background:var(--line);transform:none;top:12px}
+.tag{position:absolute;top:-1px;right:14px;border-radius:0 0 8px 8px;background:var(--ac);color:#0b0f1a;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;z-index:1}
+.zb{display:grid;gap:10px}
+.zcard{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card)}
+.zcard:has(input:checked){border-color:var(--co);background:var(--zone)}
+.zcard input{width:22px;height:22px;accent-color:var(--co);flex:none}
+.zcard .t{flex:1}.zcard small{display:block;color:var(--mut);font-size:14px}
+.zcard .pr{font-weight:600;white-space:nowrap}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--co);flex:none}
+.nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{font:600 16px Inter;border-radius:12px;padding:13px 24px;min-height:50px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.p{background:var(--co);border-color:var(--co);color:#fff;box-shadow:0 8px 20px rgba(18,64,224,.3);flex:1 1 auto}
+.btn.p:hover{background:#0d34bd}
+.err{color:#d0213b;font-size:14px;margin-top:4px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#d0213b}
+aside{position:sticky;top:20px;align-self:start}
+.card{border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#173fd6,var(--deep));color:#fff;box-shadow:0 20px 50px rgba(10,31,122,.3);position:relative}
+.card .top{padding:22px 22px 18px;position:relative}
+.card .top svg.wm{position:absolute;right:-20px;top:-10px;width:150px;opacity:.12}
+.card .k{font-size:14px;opacity:.8}
+.big{font-size:clamp(40px,5vw,52px);font-weight:700;line-height:1;margin:8px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cov{padding:0 22px 16px}
+.cov .lb{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-bottom:6px}
+.cov .m{height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.cov .m i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.card dl{margin:0;padding:16px 22px 20px;display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:14px;background:rgba(0,0,0,.18)}
+.card dt{opacity:.75}.card dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .sum{border-top:1px solid rgba(255,255,255,.25);padding-top:9px;font-weight:600;opacity:1}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.trust{display:grid;gap:10px;margin-top:16px}
+.trust div{display:flex;gap:10px;align-items:center;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.trust svg{flex:none;color:var(--coi)}
+table.rv{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
+.rv td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}.rv td:first-child{color:var(--mut);width:40%;padding-right:12px}
+.done-box{text-align:center;padding:20px 0}
+.done-box svg{width:120px;height:120px}
+.done-box h2{font-size:32px;margin:10px 0 4px}
+.pol{display:inline-block;font:600 20px "Space Grotesk",Inter,sans-serif;margin:12px 0;padding:10px 18px;border-radius:12px;background:var(--zone);border:1.5px dashed var(--coi)}
+.mbar{display:none}
+@media(max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:var(--deep);color:#fff;box-shadow:0 -8px 30px rgba(0,0,0,.25)}.mbar b{font:700 22px "Space Grotesk",Inter,sans-serif;white-space:nowrap}.mbar span{font-size:13px;opacity:.8}.mbar a{color:var(--ac);font-weight:600;font-size:14px;white-space:nowrap}body{padding-bottom:70px}}
+.dl-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.dl-row .btn{flex:0 1 auto;display:inline-flex;align-items:center;gap:10px}
+[hidden]{display:none!important}
+@media(max-width:1180px) and (min-width:901px){.pk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}.pk{grid-template-columns:minmax(0,1fr)}.hero-in{grid-template-columns:minmax(0,1fr)}.scene{max-height:220px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.steps button span{display:none}.steps button{justify-content:center}.hero{padding-bottom:80px}}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="5" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 8v15M7 13h12M4 16c1 5 5 7 9 7s8-2 9-7" fill="none" stroke="#c6f432" stroke-width="2" stroke-linecap="round"/></svg>
+    Ankerrecht <span class="demo">Demo · fiktiver Anbieter</span>
+  </div>
+  <div class="hero-in">
+    <div>
+      <h1>Rechtsschutz, der Ihren Betrieb verankert</h1>
+      <p>Für Einzelunternehmen, GmbHs und Freiberufler in Österreich. Tätigkeit wählen, Paket zusammenstellen, Polizze sofort erhalten.</p>
+      <ul class="facts">
+        <li><b>bis 500.000 €</b>Versicherungssumme</li>
+        <li><b>0 Tage</b>Wartefrist im Betrieb</li>
+        <li><b>4 Schritte</b>zum Abschluss</li>
+      </ul>
+    </div>
+    <svg class="scene" viewBox="0 0 460 340" aria-hidden="true">
+      <defs>
+        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d6ff"/></linearGradient>
+        <linearGradient id="sh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4af0"/><stop offset="1" stop-color="#0a1f7a"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#7f9dff" stop-opacity=".55"/><stop offset="1" stop-color="#7f9dff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="240" cy="165" r="165" fill="url(#glow)"/>
+      <ellipse cx="240" cy="318" rx="130" ry="14" fill="#000" opacity=".2"/>
+      <g class="fl1"><rect x="40" y="70" width="110" height="140" rx="10" fill="#fff" opacity=".95" transform="rotate(-10 95 140)"/>
+        <g transform="rotate(-10 95 140)" fill="#c9d6ff"><rect x="56" y="92" width="70" height="8" rx="4"/><rect x="56" y="110" width="78" height="6" rx="3"/><rect x="56" y="124" width="60" height="6" rx="3"/><rect x="56" y="138" width="72" height="6" rx="3"/><path d="M60 182q12-14 22 0t24-4" stroke="#1240e0" stroke-width="3" fill="none"/></g></g>
+      <g class="fl3"><rect x="330" y="40" width="100" height="120" rx="10" fill="#fff" opacity=".9" transform="rotate(9 380 100)"/>
+        <g transform="rotate(9 380 100)"><circle cx="380" cy="82" r="18" fill="#c6f432"/><path d="M371 82l7 7 12-14" stroke="#0b0f1a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="348" y="114" width="64" height="6" rx="3" fill="#c9d6ff"/><rect x="348" y="128" width="50" height="6" rx="3" fill="#c9d6ff"/></g></g>
+      <g class="fl2">
+        <path d="M240 30l110 38v86c0 74-50 126-110 150-60-24-110-76-110-150V68z" fill="#0a1f7a" opacity=".45" transform="translate(8 10)"/>
+        <path d="M240 30l110 38v86c0 74-50 126-110 150-60-24-110-76-110-150V68z" fill="url(#sh)"/>
+        <path d="M240 52l88 30v72c0 60-40 102-88 122-48-20-88-62-88-122V82z" fill="url(#sh2)"/>
+        <path d="M240 52l88 30v20l-88-30-88 30V82z" fill="#fff" opacity=".12"/>
+        <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><circle cx="240" cy="110" r="14"/><path d="M240 124v118M210 152h60"/><path d="M190 196c6 30 26 46 50 46s44-16 50-46" stroke="#c6f432"/></g>
+      </g>
+      <g transform="translate(372 220)"><g class="fl1"><rect x="-4" y="44" width="56" height="10" rx="5" fill="#fff" opacity=".9"/><path d="M24 0v46M0 14h48" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M0 14l-10 22h20zM48 14l-10 22h20z" fill="#c6f432"/></g></g>
+    </svg>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c240 30 480 30 720 10s480-30 720 0v20H0z" fill="var(--bg)"/></svg>
+</header>
+
+<div class="prog"><div class="prog-in"><nav class="steps" id="steps" aria-label="Fortschritt"></nav><div class="bar"><i id="barf"></i></div></div></div>
+
+<main>
+<div class="panel" id="form">
+
+<section data-s="0">
+  <h2>Ihr Betrieb</h2>
+  <p class="lead">Ihre Tätigkeit und die Größe des Betriebs bestimmen die Prämie.</p>
+  <div class="f"><span class="l" id="ttl">Tätigkeit</span>
+    <div class="dd" id="dd">
+      <button type="button" class="dd-btn" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ttl ddb">
+        <span class="ic" id="ddic"></span><span class="t"><span id="ddt"></span><small id="dds"></small></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="dd-pop" id="ddp" hidden>
+        <div class="dd-search"><input type="text" id="ddq" placeholder="Tätigkeit suchen, z. B. Tischler" aria-label="Tätigkeit suchen" autocomplete="off"></div>
+        <ul class="dd-list" id="ddl" role="listbox" aria-labelledby="ttl"></ul>
+      </div>
+    </div></div>
+  <div class="f"><span class="l">Mitarbeiter:innen (inkl. Inhaber:in)</span><div class="seg" id="ma"></div></div>
+  <div class="row">
+    <div class="f"><label class="l" for="rf">Rechtsform</label>
+      <select id="rf"><option>Einzelunternehmen</option><option>GmbH</option><option>OG / KG</option><option>Freiberufler:in</option><option>Verein</option></select></div>
+    <div class="f"><label class="l" for="um">Jahresumsatz</label>
+      <select id="um"><option value="1">bis 250.000 €</option><option value="1.1">250.000 – 1 Mio. €</option><option value="1.25">1 – 5 Mio. €</option><option value="1.45">über 5 Mio. €</option></select></div>
+  </div>
+</section>
+
+<section data-s="1" hidden>
+  <h2>Ihr Schutz</h2>
+  <p class="lead">Wählen Sie ein Paket. Summe und Selbstbehalt passen Sie darunter an.</p>
+  <div class="f pk" id="pk"></div>
+  <div class="f"><span class="l">Versicherungssumme je Versicherungsjahr</span><div class="seg" id="vs"></div></div>
+  <div class="f"><span class="l">Selbstbehalt je Fall</span><div class="seg" id="sb"></div>
+    <div class="hint">Ein höherer Selbstbehalt senkt die Prämie.</div></div>
+  <div class="f"><span class="l">Vertragslaufzeit</span><div class="seg" id="lz"></div></div>
+  <div class="f"><span class="l">Zusatzbausteine</span><div class="zb" id="zb"></div></div>
+</section>
+
+<section data-s="2" hidden>
+  <h2>Ihre Daten</h2>
+  <p class="lead">Versicherungsnehmer:in und Beginn des Schutzes.</p>
+  <div class="f"><label class="l" for="fn">Firmenwortlaut</label><input type="text" id="fn" autocomplete="organization"><div class="err">Bitte Firmennamen angeben.</div></div>
+  <div class="row">
+    <div class="f"><label class="l" for="kp">Ansprechperson</label><input type="text" id="kp" autocomplete="name"><div class="err">Bitte Namen angeben.</div></div>
+    <div class="f"><label class="l" for="uid">UID-Nummer (optional)</label><input type="text" id="uid" placeholder="ATU12345678"></div>
+  </div>
+  <div class="f"><label class="l" for="ad">Firmenadresse</label><input type="text" id="ad" autocomplete="street-address" placeholder="Straße Nr., PLZ Ort"><div class="err">Bitte Adresse angeben.</div></div>
+  <div class="row">
+    <div class="f"><label class="l" for="em">E-Mail</label><input type="email" id="em" autocomplete="email"><div class="err">Bitte gültige E-Mail angeben.</div></div>
+    <div class="f"><label class="l" for="te">Telefon</label><input type="tel" id="te" autocomplete="tel"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label class="l" for="vb">Versicherungsbeginn</label><input type="date" id="vb"><div class="err">Beginn ab heute wählen.</div></div>
+    <div class="f"><label class="l" for="zw">Zahlungsweise</label><select id="zw"></select></div>
+  </div>
+</section>
+
+<section data-s="3" hidden>
+  <h2>Prüfen und abschließen</h2>
+  <p class="lead">Bitte kontrollieren Sie Ihre Angaben.</p>
+  <table class="rv" id="rv"></table>
+  <label class="chk"><input type="checkbox" id="c1"><span>Ich habe das Produktinformationsblatt und die Bedingungen erhalten. (Demo)</span></label>
+  <label class="chk"><input type="checkbox" id="c2"><span>Es sind mir keine bereits laufenden oder absehbaren Rechtsstreitigkeiten bekannt.</span></label>
+  <div class="err" id="cerr">Bitte beide Punkte bestätigen.</div>
+</section>
+
+<section data-s="4" hidden>
+  <div class="done-box">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#c6f432"/><path d="M60 22l30 10v24c0 22-14 36-30 42-16-6-30-20-30-42V32z" fill="#1240e0"/><path d="M47 60l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Ihr Betrieb ist geschützt</h2>
+    <div class="pol" id="pol"></div>
+    <p id="dtxt"></p>
+    <div class="dl-row">
+      <button class="btn p" id="pdfb" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Polizze als PDF herunterladen</button>
+      <button class="btn" id="neu">Neuen Antrag starten</button>
+    </div>
+    <p class="note" id="pdfs" role="status"></p>
+    <p class="note">Dies ist eine Demo. Es wurde kein echter Vertrag geschlossen und keine Daten übermittelt.</p>
+  </div>
+</section>
+
+<div class="nav" id="nav">
+  <button class="btn" id="back">Zurück</button>
+  <button class="btn p" id="next">Weiter</button>
+</div>
+</div>
+
+<div class="mbar"><div><span id="mbk">Jahresprämie</span><br><b id="mbp">–</b></div><a href="#sum">Details ansehen</a></div>
+<aside id="sum">
+  <div class="card">
+    <div class="top">
+      <svg class="wm" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 2l46 16v36c0 30-20 48-46 56C24 102 4 84 4 54V18z" fill="#fff"/></svg>
+      <div class="k" id="pkname">Ihre Prämie</div>
+      <div class="big" id="price">–</div>
+      <div class="k" id="per"></div>
+    </div>
+    <div class="cov"><div class="lb"><span>Deckungsumfang</span><span id="covt"></span></div><div class="m"><i id="covm"></i></div></div>
+    <dl id="dl"></dl>
+  </div>
+  <div class="trust">
+    <div><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Freie Anwaltswahl in ganz Österreich</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Telefonische Erstberatung inklusive</div>
+  </div>
+  <p class="note">Alle Preise, Leistungen und Vorteile sind fiktiv und dienen nur zur Demonstration.</p>
+</aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=(n,d=2)=>n.toLocaleString('de-AT',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
+const IC={
+ office:'<path d="M4 7h16v12H4zM9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ shop:'<path d="M4 9l2-5h12l2 5M5 9v11h14V9M4 9h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ food:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ tool:'<path d="M14 6a4 4 0 015 5l-9 9-4-4 9-9zM4 20l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ build:'<path d="M3 20h18M5 20V10l7-5 7 5v10M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ truck:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 100-.1M17 19a2 2 0 100-.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ health:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ art:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="14" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const GR=[
+ {n:"Büro, Beratung & IT",i:"office",a:[["Unternehmensberatung",1],["IT-Dienstleistung, Softwareentwicklung",1],["Werbe- und Marketingagentur",1.05],["Buchhaltung, Personalverrechnung",1],["Immobilienmakler:in",1.2],["Versicherungsmakler:in",1.15]]},
+ {n:"Handel",i:"shop",a:[["Einzelhandel (Geschäftslokal)",1.1],["Onlinehandel, E-Commerce",1.15],["Großhandel",1.2],["Kfz-Handel",1.35]]},
+ {n:"Gastronomie & Tourismus",i:"food",a:[["Restaurant, Gasthaus",1.3],["Café, Bar",1.25],["Hotel, Pension",1.35],["Catering",1.25],["Reisebüro",1.15]]},
+ {n:"Handwerk & Gewerbe",i:"tool",a:[["Elektrotechnik",1.35],["Installateur, Heizung, Sanitär",1.4],["Tischlerei",1.35],["Kfz-Werkstatt",1.4],["Friseur, Kosmetik",1.15],["Bäckerei, Konditorei",1.25]]},
+ {n:"Bau",i:"build",a:[["Baumeister",1.7],["Dachdecker, Spengler",1.6],["Maler, Anstreicher",1.45],["Garten- und Landschaftsbau",1.4]]},
+ {n:"Transport & Logistik",i:"truck",a:[["Taxi, Mietwagen",1.5],["Güterbeförderung, Spedition",1.6],["Kurier- und Botendienst",1.45]]},
+ {n:"Gesundheit & Soziales",i:"health",a:[["Physiotherapie",1.15],["Psychotherapie, Lebensberatung",1.1],["Mobile Pflege, Betreuung",1.3],["Fitness- und Personal-Trainer",1.2]]},
+ {n:"Kreativ & Medien",i:"art",a:[["Fotografie, Video",1.05],["Grafik- und Webdesign",1],["Journalismus, Verlag",1.2]]}];
+const ALL=GR.flatMap((g,gi)=>g.a.map(a=>({n:a[0],f:a[1],gi})));
+const MA=[["1",1],["2–5",1.45],["6–20",2.3],["21–50",3.6]];
+const PKI=['<path d="M22 4l16 6v12c0 11-7 17-16 20C13 39 6 33 6 22V10z" fill="currentColor" opacity=".25"/><path d="M22 4l16 6v12c0 11-7 17-16 20C13 39 6 33 6 22V10z" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+ '<path d="M22 4l16 6v12c0 11-7 17-16 20C13 39 6 33 6 22V10z" fill="currentColor" opacity=".25"/><path d="M22 4l16 6v12c0 11-7 17-16 20C13 39 6 33 6 22V10z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 22l5 5 9-10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ '<path d="M22 4l16 6v12c0 11-7 17-16 20C13 39 6 33 6 22V10z" fill="currentColor" opacity=".25"/><path d="M22 4l16 6v12c0 11-7 17-16 20C13 39 6 33 6 22V10z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 13l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="currentColor"/>'];
+const PK=[
+ {n:"Basis",b:290,d:"Das Wichtigste",inc:[1,1,1,0,0,0,0,0]},
+ {n:"Komfort",b:420,d:"Für die meisten Betriebe",inc:[1,1,1,1,1,1,0,0],tag:"Empfohlen"},
+ {n:"Premium",b:590,d:"Rundum geschützt",inc:[1,1,1,1,1,1,1,1]}];
+const LS=["Schadenersatz-Rechtsschutz","Straf-Rechtsschutz","Arbeitsgerichts-Rechtsschutz","Allg. Vertrags-Rechtsschutz","Sozialversicherungs-Rechtsschutz","Verwaltungs-Rechtsschutz","Steuer-Rechtsschutz","Mediation & Vertragscheck"];
+const VS=[["150.000 €",1],["300.000 €",1.08],["500.000 €",1.15]];
+const SB=[["0 €",1.12],["250 €",1],["500 €",.92],["1.000 €",.85]];
+const LZ=[["1 Jahr",1],["3 Jahre (−10 %)",.9]];
+const ZB=[
+ {id:"lg",n:"Gewerberaum & Liegenschaft",t:"Streit mit Vermieter:in oder Nachbar:innen",p:120},
+ {id:"fz",n:"Firmenfahrzeuge",t:"Fahrzeug- und Lenker-Rechtsschutz für alle Betriebsfahrzeuge",p:95},
+ {id:"mg",n:"Manager-Rechtsschutz",t:"Für die Geschäftsführung, wenn die D&O nicht zahlt",p:180}];
+const ZW=[["jährlich",1,1],["halbjährlich (+3 %)",1.03,2],["vierteljährlich (+5 %)",1.05,4],["monatlich, SEPA (+6 %)",1.06,12]];
+const S={act:0,ma:0,pk:1,vs:0,sb:1,lz:0,zb:{},step:0,max:0,shown:0};
+const STEPS=["Betrieb","Schutz","Daten","Abschluss"];
+
+/* Tätigkeit-Dropdown */
+let vis=[],hi=0;
+const risk=f=>f<1.15?'geringes Risiko':f<1.4?'mittleres Risiko':'erhöhtes Risiko';
+function setAct(i){S.act=i;const a=ALL[i];$('ddt').textContent=a.n;$('dds').textContent=GR[a.gi].n+' · '+risk(a.f);$('ddic').innerHTML=svg(GR[a.gi].i);calc()}
+function renderList(){
+ const q=$('ddq').value.trim().toLowerCase();
+ vis=ALL.map((a,i)=>({...a,i})).filter(a=>!q||a.n.toLowerCase().includes(q)||GR[a.gi].n.toLowerCase().includes(q));
+ if(hi>=vis.length)hi=0;
+ let last=-1,h='';
+ vis.forEach((a,k)=>{if(a.gi!==last){h+=`<li class="dd-g" role="presentation">${svg(GR[a.gi].i).replace('<svg','<svg width="16" height="16"')}${GR[a.gi].n}</li>`;last=a.gi}
+  h+=`<li class="dd-o${k===hi?' act':''}" role="option" id="o${a.i}" data-i="${a.i}" aria-selected="${a.i===S.act}"><span>${a.n}</span><span class="r">${risk(a.f)}</span></li>`});
+ $('ddl').innerHTML=h||'<li class="dd-empty">Keine passende Tätigkeit. Bitte allgemeiner suchen.</li>';
+ const act=$('ddl').querySelector('.act');if(act){act.scrollIntoView({block:'nearest'});$('ddq').setAttribute('aria-activedescendant',act.id)}
+}
+function openDD(o){$('ddp').hidden=!o;$('ddb').setAttribute('aria-expanded',o);if(o){$('ddq').value='';hi=Math.max(0,ALL.findIndex((a,i)=>i===S.act));renderList();$('ddq').focus()}}
+$('ddb').addEventListener('click',()=>openDD($('ddp').hidden));
+$('ddq').addEventListener('input',()=>{hi=0;renderList()});
+$('ddq').addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(vis.length-1,hi+1);renderList()}
+ else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1);renderList()}
+ else if(e.key==='Enter'){e.preventDefault();if(vis[hi]){setAct(vis[hi].i);openDD(false);$('ddb').focus()}}
+ else if(e.key==='Escape'){openDD(false);$('ddb').focus()}});
+$('ddl').addEventListener('click',e=>{const o=e.target.closest('.dd-o');if(o){setAct(+o.dataset.i);openDD(false);$('ddb').focus()}});
+document.addEventListener('click',e=>{if(!$('dd').contains(e.target)&&!$('ddp').hidden)openDD(false)});
+
+$('zw').innerHTML=ZW.map((z,i)=>`<option value="${i}">${z[0]}</option>`).join('');
+const seg=(el,arr,key)=>{$(el).innerHTML=arr.map((a,i)=>`<label><input type="radio" name="${key}" value="${i}" ${S[key]==i?'checked':''}>${a[0]}</label>`).join('');
+ $(el).addEventListener('change',e=>{S[key]=+e.target.value;calc()})};
+seg('ma',MA,'ma');seg('vs',VS,'vs');seg('sb',SB,'sb');seg('lz',LZ,'lz');
+$('pk').innerHTML=PK.map((p,i)=>`<label class="opt">${p.tag?`<span class="tag">${p.tag}</span>`:''}<input type="radio" name="pk" value="${i}" ${S.pk==i?'checked':''}><div class="hd"><svg viewBox="0 0 44 44" aria-hidden="true">${PKI[i]}</svg><div><h3>${p.n}</h3><div class="pp">${p.d}</div></div></div><ul>${LS.map((l,j)=>`<li class="${p.inc[j]?'':'no'}">${l}</li>`).join('')}</ul></label>`).join('');
+$('pk').addEventListener('change',e=>{S.pk=+e.target.value;calc()});
+$('zb').innerHTML=ZB.map(z=>`<label class="zcard"><input type="checkbox" value="${z.id}"><span class="t"><b>${z.n}</b><small>${z.t}</small></span><span class="pr">+${eur(z.p*1.11,0)}</span></label>`).join('');
+$('zb').addEventListener('change',e=>{S.zb[e.target.value]=e.target.checked;calc()});
+['um','zw'].forEach(id=>$(id).addEventListener('change',calc));
+const today=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const t1=new Date(today);t1.setDate(t1.getDate()+1);$('vb').value=iso(t1);$('vb').min=iso(today);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf;
+function show(v){cancelAnimationFrame(raf);const from=S.shown,t0=performance.now();
+ if(reduce||!from){S.shown=v;$('price').textContent=eur(v);return}
+ const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;S.shown=from+(v-from)*e;$('price').textContent=eur(S.shown);if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+function calc(){
+ const p=PK[S.pk],a=ALL[S.act],f=a.f*MA[S.ma][1]*+$('um').value;
+ const zbOn=ZB.filter(z=>S.zb[z.id]);
+ const zb=zbOn.reduce((s,z)=>s+z.p*(z.id=='lg'?1:Math.sqrt(MA[S.ma][1])),0);
+ let net=(p.b*f+zb)*VS[S.vs][1]*SB[S.sb][1]*LZ[S.lz][1];
+ const zw=ZW[$('zw').value];net*=zw[1];
+ const tax=net*.11,gross=net+tax;S.calc={net,tax,gross};
+ $('pkname').textContent=`Paket ${p.n} · ${a.n}`;$('mbp').textContent=eur(gross);$('mbk').textContent=`Paket ${p.n} · pro Jahr`;show(gross);
+ $('per').textContent=zw[2]>1?`pro Jahr · ${zw[2]}× ${eur(gross/zw[2])}`:'pro Jahr inkl. 11 % Versicherungssteuer';
+ const n=p.inc.reduce((s,x)=>s+x,0)+zbOn.length,tot=LS.length+ZB.length;
+ $('covt').textContent=`${n} von ${tot} Bausteinen`;$('covm').style.width=(n/tot*100)+'%';
+ $('dl').innerHTML=[["Mitarbeiter:innen",MA[S.ma][0]],["Versicherungssumme",VS[S.vs][0]],["Selbstbehalt",SB[S.sb][0]],["Laufzeit",LZ[S.lz][0].replace(/ \(.*/,'')],["Nettoprämie",eur(net)],["Versicherungssteuer 11 %",eur(tax)]].map(([x,y])=>`<dt>${x}</dt><dd>${y}</dd>`).join('')+`<dt class="sum">Jahresprämie</dt><dd class="sum">${eur(gross)}</dd>`;
+}
+function nav(){
+ const fin=S.step==4;
+ $('steps').innerHTML=STEPS.map((s,i)=>`<button data-i="${i}" ${i==S.step?'aria-current="step"':''} class="${i<S.max||fin?'done':''}" ${i>S.max||fin?'disabled':''}><b>${i<S.max||fin?'✓':i+1}</b><span>${s}</span></button>`).join('');
+ $('barf').style.width=(fin?100:(S.step+.5)/4*100)+'%';
+ document.querySelectorAll('section').forEach(s=>s.hidden=+s.dataset.s!==S.step);
+ $('nav').hidden=fin;$('back').hidden=S.step==0;
+ $('next').textContent=S.step==3?`Kostenpflichtig abschließen · ${eur(S.calc.gross)}`:'Weiter';
+ if(S.step==3)review();
+ if(S.init)document.querySelector('.prog').scrollIntoView({behavior:reduce?'auto':'smooth'});S.init=1;
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.step=+b.dataset.i;nav()}});
+function valid(){
+ if(S.step!=2)return true;let ok=true;
+ const chk=(id,cond)=>{const f=$(id).closest('.f');f.classList.toggle('bad',!cond);if(!cond&&ok){$(id).focus();ok=false}};
+ chk('fn',$('fn').value.trim());chk('kp',$('kp').value.trim());chk('ad',$('ad').value.trim());
+ chk('em',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('em').value));chk('vb',$('vb').value&&$('vb').value>=iso(today));
+ return ok;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function review(){
+ const p=PK[S.pk],zb=ZB.filter(z=>S.zb[z.id]).map(z=>z.n).join(', ')||'keine';
+ const [y,m,d]=$('vb').value.split('-');
+ $('rv').innerHTML=[["Versicherungsnehmer:in",esc($('fn').value)+' ('+$('rf').value+')'],["Ansprechperson",esc($('kp').value)],["Adresse",esc($('ad').value)],["E-Mail",esc($('em').value)],["Tätigkeit",ALL[S.act].n],["Paket",p.n+': '+LS.filter((l,j)=>p.inc[j]).join(', ')],["Zusatzbausteine",zb],["Versicherungssumme",VS[S.vs][0]+' je Jahr'],["Selbstbehalt",SB[S.sb][0]+' je Fall'],["Beginn / Laufzeit",`${d}.${m}.${y} · ${LZ[S.lz][0].replace(/ \(.*/,'')}`],["Zahlungsweise",ZW[$('zw').value][0]],["Jahresprämie",eur(S.calc.gross)+' inkl. Steuer']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+}
+$('next').addEventListener('click',()=>{
+ if(!valid())return;
+ if(S.step==3){const ok=$('c1').checked&&$('c2').checked;$('cerr').style.display=ok?'none':'block';if(!ok)return;
+  const nr='AR-B-'+today.getFullYear()+'-'+String(Math.floor(Math.random()*1e6)).padStart(6,'0');
+  $('pol').textContent='Polizze '+nr;S.nr=nr;
+  $('dtxt').textContent=`Paket ${PK[S.pk].n} für ${$('fn').value}. Die Polizze und alle Unterlagen würden jetzt an ${$('em').value} gesendet.`;
+  $('pdfb').hidden=!dl;S.step=4;nav();return}
+ S.step++;S.max=Math.max(S.max,S.step);nav();
+});
+$('back').addEventListener('click',()=>{S.step--;nav()});
+
+/* PDF-Polizze */
+const dmy=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+function makePdf(){
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+ const p=PK[S.pk],a=ALL[S.act],c=S.calc,zw=ZW[$('zw').value];
+ const [y,m,d]=$('vb').value.split('-').map(Number),beg=new Date(y,m-1,d),end=new Date(y+(S.lz?3:1),m-1,d);
+ const CO=[18,64,224],INK=[11,15,26],MUT=[90,98,128],LINE=[213,220,242],AC=[198,244,50];
+ const L=18,R=192;let Y=0;
+ const page=()=>{doc.setTextColor(238,242,255);doc.setFont('helvetica','bold');doc.setFontSize(96);doc.text('MUSTER',105,190,{align:'center',angle:35})};
+ const need=h=>{if(Y+h>275){const fs=doc.getFontSize();foot();doc.addPage();page();doc.setFontSize(fs);Y=22}};
+ const foot=()=>{doc.setDrawColor(...LINE);doc.line(L,282,R,282);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);
+  doc.text('Ankerrecht ist ein fiktiver Anbieter. Dieses Dokument ist ein Muster und kein gültiger Versicherungsvertrag.',L,287);
+  doc.text('Seite '+doc.getNumberOfPages(),R,287,{align:'right'})};
+ const h2=t=>{need(16);Y+=2.5;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...CO);doc.text(t,L,Y);Y+=2;doc.setDrawColor(...CO);doc.setLineWidth(.4);doc.line(L,Y,R,Y);Y+=6};
+ const row=(k,v,bold)=>{doc.setFontSize(10);const lines=doc.splitTextToSize(String(v),R-80);need(lines.length*5+2);
+  doc.setFont('helvetica','normal');doc.setTextColor(...MUT);doc.text(k,L,Y);
+  doc.setFont('helvetica',bold?'bold':'normal');doc.setTextColor(...INK);doc.text(lines,80,Y);Y+=lines.length*4.6+1.1};
+ const tick=(x,yy,ok)=>{doc.setLineWidth(.6);if(ok){doc.setDrawColor(11,122,67);doc.line(x,yy-1.6,x+1.4,yy);doc.line(x+1.4,yy,x+4,yy-3.2)}else{doc.setDrawColor(...LINE);doc.line(x,yy-1.4,x+3.6,yy-1.4)}};
+ page();
+ doc.setFillColor(...CO);doc.rect(0,0,210,40,'F');doc.setFillColor(...AC);doc.rect(0,40,210,1.6,'F');
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('Ankerrecht',L,19);
+ doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Business-Rechtsschutz – Versicherungspolizze',L,27);
+ doc.setFontSize(9);doc.text('DEMO – fiktiver Anbieter',R,19,{align:'right'});
+ Y=54;doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Polizze',L,Y);
+ doc.setFontSize(12);doc.text(S.nr,R,Y-6,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...MUT);doc.text('Ausgestellt am '+dmy(today),R,Y,{align:'right'});
+ Y+=7;doc.setFillColor(255,244,214);doc.roundedRect(L,Y,R-L,9,1.5,1.5,'F');doc.setTextColor(138,90,0);doc.setFontSize(9);
+ doc.text('Muster: Dieses Dokument wurde in einer Demo erzeugt und begründet keinen Versicherungsschutz.',L+3,Y+5.8);Y+=13;
+ h2('Versicherungsnehmer:in');
+ row('Firma',$('fn').value,1);row('Rechtsform',$('rf').value);if($('uid').value.trim())row('UID-Nummer',$('uid').value.trim());
+ row('Adresse',$('ad').value);row('Ansprechperson',$('kp').value);row('E-Mail',$('em').value);if($('te').value.trim())row('Telefon',$('te').value.trim());
+ h2('Versicherter Betrieb');
+ row('Tätigkeit',a.n,1);row('Branche',GR[a.gi].n);row('Mitarbeiter:innen',MA[S.ma][0]);row('Jahresumsatz',$('um').selectedOptions[0].text);
+ h2('Versicherungsschutz: Paket '+p.n);
+ doc.setFontSize(10);need(22);LS.forEach((l,j)=>{const x=j%2?L+88:L,yy=Y+Math.floor(j/2)*5;tick(x,yy,p.inc[j]);doc.setFont('helvetica','normal');doc.setTextColor(...(p.inc[j]?INK:MUT));doc.text(l+(p.inc[j]?'':' (nicht versichert)'),x+7,yy)});Y+=Math.ceil(LS.length/2)*5;
+ const zon=ZB.filter(z=>S.zb[z.id]);
+ if(zon.length){Y+=1;need(6);doc.setFont('helvetica','bold');doc.setTextColor(...INK);doc.text('Zusatzbausteine',L,Y);Y+=5;
+  zon.forEach((z,k)=>{const x=k%2?L+88:L;if(k%2==0)need(6);tick(x,Y,1);doc.setFont('helvetica','normal');doc.text(z.n,x+7,Y);if(k%2||k==zon.length-1)Y+=5})}
+ h2('Vertragsdaten');
+ row('Versicherungssumme',VS[S.vs][0]+' je Versicherungsjahr');row('Selbstbehalt',SB[S.sb][0]+' je Versicherungsfall');row('Wartefrist','keine');
+ row('Versicherungsbeginn',dmy(beg)+', 00:00 Uhr');row('Laufzeit',LZ[S.lz][0].replace(/ \(.*/,'')+' (bis '+dmy(end)+')');row('Zahlungsweise',zw[0].replace(/ \(.*/,''));
+ h2('Prämie');
+ row('Nettoprämie',eur(c.net));row('Versicherungssteuer 11 %',eur(c.tax));
+ need(10);doc.setFillColor(238,242,255);doc.rect(L,Y-4.5,R-L,8,'F');row('Jahresprämie',eur(c.gross),1);
+ if(zw[2]>1)row('Teilzahlung',zw[2]+' × '+eur(c.gross/zw[2]));
+ need(8);Y+=4;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);doc.text('Elektronisch erstellt am '+dmy(today)+' und ohne Unterschrift gültig. Muster ohne Rechtswirkung.',L,Y);
+ foot();
+ return doc.output('blob');
+}
+let dl=null;
+/* In Claude: downloads-Capability. Auf normalen Webseiten (z. B. GitHub Pages): direkter Browser-Download. */
+const inClaude=!!(window.claude&&claude.use);
+const web={save:async({filename,data})=>{const u=URL.createObjectURL(data),x=document.createElement('a');x.href=u;x.download=filename;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+if(!inClaude)dl=web;
+(async()=>{if(!inClaude)return;try{dl=await claude.use('downloads')}catch(e){}
+ if(!dl){$('pdfb').hidden=true;$('pdfs').textContent='Der PDF-Download ist in dieser Ansicht nicht verfügbar.'}})();
+$('pdfb').addEventListener('click',async()=>{
+ if(!window.jspdf){$('pdfs').textContent='PDF-Werkzeug lädt noch, bitte gleich erneut versuchen.';return}
+ $('pdfs').textContent='PDF wird erstellt …';
+ try{const r=await dl.save({filename:`Polizze_${S.nr}.pdf`,data:makePdf()});$('pdfs').textContent=r.status==='saved'?'Polizze gespeichert.':'Polizze übergeben.'}
+ catch(e){const m={declined:'Download abgebrochen.',rate_limited:'Bitte einen Moment warten und erneut versuchen.',host_unavailable:'Diese App kann keine Dateien speichern. Bitte im Browser oder am Computer öffnen.'};
+  $('pdfs').textContent=m[e&&e.code]||'Download ist hier nicht möglich.';if(['unavailable','host_unavailable','not_granted','capability_disabled','capability_removed'].includes(e&&e.code))$('pdfb').hidden=true}
+});
+
+$('neu').addEventListener('click',()=>location.reload());
+setAct(0);nav();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
